@@ -1,0 +1,19 @@
+﻿<div class="alert alert-info border-1 " style="border:10px solid red">
+    <h4 class="alert-heading">Child Component</h4>
+<p>This is the child component. It can be used to demonstrate how to use the Parent component.</p>
+    <h1>@Message</h1>
+    <h1>@xyz</h1>
+</div>
+
+
+
+@code {
+    // This is a parameter that can be passed from the parent component to the child component. It is of type string and has a default value of "Hello from Child
+    [Parameter]
+    public string Message { get; set; } = "Hello from Child Component";
+
+    //search for int parameter in url ,then search from parent component, if not found then use default value of 0
+    [Parameter]
+    public int xyz { get; set; } = 0;
+
+}

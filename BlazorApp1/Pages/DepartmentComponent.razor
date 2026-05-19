@@ -1,0 +1,30 @@
+﻿@page "/Department"
+<h3>DepartmentComponent</h3>
+<PageTitle> Department Component</PageTitle>
+@* @bind match the event when onchange *@
+@* Lma 2zod oninput ,f on change event byb2a fady  *@
+<select class="form-control" @bind="SelectedID" @bind:event="oninput" @onchange="LoadDept">
+    <option value="0">--Select Department--</option>
+    
+    @foreach (var deptItem in DeptList)
+    {
+        <option value=@deptItem.Id>@deptItem.Name</option>
+        
+    }
+    </select>
+
+    <input type="button" class="btn btn-success" value="Load Dept" @onclick="LoadDept" />
+    
+    <br />
+    @if(DeptObj != null)
+{
+    <input type="text" class="form form-control" @bind="DeptObj.Name" />
+    <h1>Department Name : @DeptObj.Name</h1>
+    <h1>Department Id : @DeptObj.Id</h1>
+
+}
+else
+{
+    <h1>No Department Object</h1>
+}
+

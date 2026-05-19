@@ -1,0 +1,35 @@
+﻿@page "/products"
+<PageTitle>All Products</PageTitle>
+<h3>ProductsComponent</h3>
+
+@if (ProductList == null)
+{
+    <p>Loading...</p>
+}
+else if (!ProductList.Any())
+{
+    <p>No products available.</p>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var product in ProductList)
+        {
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <div class="card h-100">
+                    <img src="@($"images/{product.Image}")" class="card-img-top" alt="@product.Name" style="object-fit:cover; height:160px;" />
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">@product.Name</h5>
+                        <p class="card-text mb-2 text-primary fw-bold">@product.Price.ToString("C")</p>
+                        <p class="card-text text-muted mb-3">Category: @product.CatId</p>
+                        <div class="mt-auto d-flex gap-2">
+                            <NavLink class="btn btn-sm btn-outline-primary" href="@($"/products/{product.Id}")">Details</NavLink>
+                            <NavLink class="btn btn-sm btn-outline-secondary" href="@($"/products/edit/{product.Id}")">Edit</NavLink>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+

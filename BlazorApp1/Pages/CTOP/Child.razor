@@ -1,0 +1,23 @@
+﻿<div class="alert alert-info border-1 " style="border:10px solid red">
+    <h4 class="alert-heading">Child Component</h4>
+    <p>This is the child component. It can be used to demonstrate how to use the Parent component.</p>
+    <br />
+    <input type="button" @onclick="ChangeMessage" class="btn btn-success " value="Change" />
+    <br />
+    <h1>@Message</h1>
+</div>
+
+@code {
+
+    public string Message { get; set; } = "Hello from the Child component!";
+    [Parameter]
+    //This is an event callback that the parent component can subscribe to in order to be notified when the message changes in the child component.
+    //The parent component can then update its own state or perform any necessary actions based on the new message.
+    //ben el <> bktb no3 eldata ely hyb3taha el child lel parent, hena ana 3ayez ab3at string lel parent.
+    public EventCallback<string> ChangeMessageEvent { get; set; }
+    public void ChangeMessage()
+    {
+        Message +="!!!";
+        ChangeMessageEvent.InvokeAsync(Message);//Invoke the event callback to notify the parent component of the message change, passing the updated message as an argument.
+    }
+}

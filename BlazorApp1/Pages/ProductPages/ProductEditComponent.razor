@@ -1,0 +1,36 @@
+﻿@page "/products/edit/{Id:int}"
+
+<h3>ProductEditComponent</h3>
+
+@if (ProductObj != null)
+{
+    <EditForm Model="@ProductObj" OnSubmit="Save">
+        <div class="mb-3">
+            <label for="name" class="form-label">Name</label>
+            <InputText id="name" class="form-control" @bind-Value="ProductObj.Name" />
+        </div>
+
+        <div class="mb-3">
+            <label for="price" class="form-label">Price</label>
+            <InputNumber id="price" class="form-control" @bind-Value="ProductObj.Price" />
+        </div>
+
+        <div class="mb-3">
+            <label for="category" class="form-label">Category</label>
+            <InputSelect id="category" class="form-control" @bind-Value="ProductObj.CatId">
+                @foreach (var cat in CatList)
+                {
+                    <option value="@cat.Id">@cat.Name</option>
+                }
+            </InputSelect>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save</button>
+    </EditForm>
+
+    <a href="/products">Back to List</a>
+}
+else
+{
+    <h1>Loading...</h1>
+}

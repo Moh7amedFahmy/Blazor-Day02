@@ -1,0 +1,52 @@
+﻿@page "/category-products"
+
+<PageTitle>Category Products</PageTitle>
+
+<h3>Category Products Component</h3>
+
+<select class="form-control" @onchange="LoadProducts">
+    <option value="0">-- Select Category --</option>
+
+    @foreach (var catItem in CatAll)
+    {
+        <option value="@catItem.Id">@catItem.Name</option>
+    }
+</select>
+
+<br />
+
+@if (SelectedCategory != null)
+{
+    <h4>Category Name: @SelectedCategory.Name</h4>
+    <h4>Category Id: @SelectedCategory.Id</h4>
+
+    <hr />
+
+    @if (ProductResult.Count > 0)
+    {
+        <div class="row">
+            @foreach (var product in ProductResult)
+            {
+                <div class="col-md-4 mb-3">
+                    <div class="card p-3">
+                        <img src="images/@product.Image" class="card-img-top" style="height:150px; object-fit:contain;" />
+
+                        <div class="card-body">
+                            <h5>@product.Name</h5>
+                            <p>Price: @product.Price</p>
+                            <p>Category Id: @product.CatId</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <h5>No products found for this category</h5>
+    }
+}
+else
+{
+    <h4>No Category Selected</h4>
+}

@@ -1,0 +1,17 @@
+﻿@page "/p2"
+<h3>Parent</h3>
+<Child ChangeMessageEvent="HandleMessageEvent"></Child>
+<h1>Message from Child: @MessageFromChild</h1>
+
+
+@code {
+    public string MessageFromChild { get; set; }
+
+        public void HandleMessageEvent(string message)
+    {
+        //This method is called when the child component invokes the ChangeMessageEvent, and it receives the updated message as a parameter.
+        //You can perform any necessary actions here based on the new message received from the child component.
+        MessageFromChild = message;
+    }
+
+}

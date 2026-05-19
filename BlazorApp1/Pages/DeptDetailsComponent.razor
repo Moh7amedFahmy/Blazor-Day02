@@ -1,0 +1,15 @@
+﻿@page "/Dept/{id:int}/{name?}"
+<PageTitle>Dept Details</PageTitle>
+<h3>DeptDetailsComponent</h3>
+<h1>@id</h1>
+
+@code {
+    // This parameter will capture the 'id' from the URL when navigating to this component.
+    //I should add the route parameter in the @page directive to specify that this component expects an 'id' parameter in the URL.
+    //Add constraint to the id as integer using :int in the route template to ensure that only integer values are accepted for the id parameter.
+    [Parameter]
+    public int id { get; set; }
+    //Can add ? after the parameter name to make it optional, allowing the component to be accessed without providing a value for that parameter.
+    [Parameter]
+    public string name { get; set; }
+}

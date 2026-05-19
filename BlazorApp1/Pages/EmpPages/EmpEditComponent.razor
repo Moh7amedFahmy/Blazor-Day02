@@ -1,0 +1,49 @@
+﻿@page "/Emps/Edit/{Id:int}"
+
+<h3>EmpEditComponent</h3>
+
+@if(EmpObj!= null)
+{
+
+    //EditForm is a Blazor component that provides a way to create forms with built-in validation.
+    //InputText and InputNumber are Blazor components that provide input fields for text and numeric values, respectively. They support two-way data binding using the @bind-Value directive.
+    //InputSelect is a Blazor component that provides a dropdown list for selecting values. It also supports two-way data binding using the @bind-Value directive.
+
+    //The EditForm component has several important features:
+    //1-Scope of Context: The EditForm component provides a context for the form, which allows you to bind the form fields to a model and handle form submission.
+    //2-Validation Client -Side Validation: The EditForm component supports client-side validation using data annotations. You can use the DataAnnotationsValidator component to enable validation based on data annotations defined in your model.
+    
+    //Model : bta5d el object elly 3ayz t3ml 3leh edit w t3ml 2way binding m3 el form fields
+
+    <EditForm Model="@EmpObj" OnSubmit="Save" >
+       
+        <div class="mb-3">
+            <label for="name" class="form-label">Name</label>
+            <InputText id="name" class="form-control" @bind-Value="EmpObj.Name" />
+        </div>
+        <div class="mb-3">
+            <label for="salary" class="form-label">Salary</label>
+            <InputNumber id="salary" class="form-control" @bind-Value="EmpObj.Salary" />
+        </div>
+
+        <div class="mb-3">
+            <label for="salary" class="form-label">Department</label>
+            <InputSelect class="form form-control" @bind-Value="EmpObj.DepartmentId">
+                @foreach (var dept in DeptList)
+                {
+                    <option value="@dept.Id">@dept.Name</option>
+                }
+
+
+            </InputSelect>
+            </div>
+        <button type="submit" class="btn btn-primary">Save</button>
+    </EditForm>
+
+    <a href="/Emps">Back to List</a>
+}
+else
+{
+    
+    <h1>Loading...</h1>
+}

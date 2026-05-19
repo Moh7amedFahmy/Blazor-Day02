@@ -1,0 +1,23 @@
+﻿@page "/First"
+<PageTitle> My First Component</PageTitle>
+
+<h3>FirstComponent</h3>
+<h1> Hello</h1>
+<input type="button" class="btn btn-success" @onclick="show" value="Show Message"/>
+<h1>@Message</h1>
+<br />
+@* One way binding from c# to html  *@
+@* when C# changed notify the html also to change *@
+<h1>One way binding</h1>
+<input type="text" class="form form-control" value="@Message" />
+
+@* TWo way binding c# <> html  *@
+<h1>Two way binding</h1>
+@*@bind-value : fired onchange *@
+<h1>Two way binding with onchange</h1>
+<input type="text" class="form form-control" @bind-value="@Message" />
+@* add to input tag this @bind-value:event="oninput" , to change when you write  *@
+<h1>Two way binding with oninput</h1>
+<input type="text" class="form form-control" @bind-value="@Message" @bind-value:event="oninput"/>
+
+

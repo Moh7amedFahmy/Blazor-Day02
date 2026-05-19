@@ -1,0 +1,65 @@
+﻿@page "/flow/{id:int}"
+
+<h3>Flow</h3>
+
+@code {
+
+    [Parameter]
+    public int id { get; set; }
+    public Flow()
+    {
+        Console.WriteLine($"1)Constructor called{id}");
+    }
+    //SetParametersAsync: This method is called whenever the parameters of the component are set or updated. It is commonly used to perform any necessary actions based on the new parameter values, such as updating the component's state or triggering additional logic.
+    public override Task SetParametersAsync(ParameterView parameters)
+    {
+        Console.WriteLine($"2)SetParametersAsync called{id}");
+        return base.SetParametersAsync(parameters);
+    }
+    
+    //On intilazed mara wa7da bas, OnParametersSet btetnadi kol mara el parent component re-rendered, even if the parameters values are not changed.
+    //Different from OnParametersSet, OnInitialized is called only once during the component's lifecycle, specifically after the component has been initialized. It is commonly used to perform any additional setup or data loading that may be required for the component to function properly.
+    protected override void OnInitialized() //Calling at first time when the component is rendered, and it is only called once during the component's lifecycle.
+    {
+        Console.WriteLine($"3)OnInitialized called{id}");
+    }
+ 
+    //OnparametersSet byt3mla kol mara el parent component re-rendered, even if the parameters values are not changed, but OnInitialized btetnadi mara wa7da bas.
+    protected override void OnParametersSet()
+    {
+        Console.WriteLine($"4)OnParametersSet called{id}");
+    }
+
+   
+ 
+     public void Dispose()
+    {
+        Console.WriteLine("Dispose called");
+    }
+
+
+    //Componenet Life Cycle Methods
+
+    //1)Constructor: This is the first method that gets called when a component is created.
+    // It is used to initialize any necessary data or perform setup tasks for the component.
+
+    //=====>//2)OnParametersSet: This method is called whenever the parameters of the component are set or updated.
+    // It is commonly used to perform any necessary actions based on the new parameter values, such as updating the component's state or triggering additional logic.
+    //Collect Properties from the parent component and use them in the child component, and it is called every time the parent component re-rendered, even if the parameters values are not changed.
+
+    //3)OnInitialized: This method is called after the component has been initialized.
+    // It is commonly used to perform any additional setup or data loading that may be required for the component to function properly.
+    //Devloper can use this method to perform any necessary initialization tasks, such as fetching data from an API, setting up event handlers, or performing any other necessary setup for the component to function correctly.
+    //Calling at first time when the component is rendered, and it is only called once during the component's lifecycle.
+    
+
+
+    //=====>//4)OnParametersSetAsync: This method is the asynchronous version of OnParametersSet.
+    //  It is called whenever the parameters of the component are set or updated, and it allows for asynchronous operations to be performed based on the new parameter values.
+
+
+    //5)Dispose: This method is called when the component is being disposed of, which typically happens when the component is removed from the UI or when the user navigates away from the page.
+
+
+
+}

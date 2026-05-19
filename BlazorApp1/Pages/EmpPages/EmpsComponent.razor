@@ -1,0 +1,33 @@
+﻿@page "/Emps"
+<PageTitle>All Employees</PageTitle>
+<h3>EmpsComponent</h3>
+
+
+
+@if(EmpList != null)
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Salary</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var emp in EmpList)
+            {
+                <tr>
+                    <td>@emp.Id</td>
+                    <td>@emp.Name</td>
+                    <td>@emp.Salary</td>
+                    <td>   
+                        <a href="/Emps/@emp.Id"> Details</a>
+                        <a href="/Emps/Edit/@emp.Id"> Edit</a>
+
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

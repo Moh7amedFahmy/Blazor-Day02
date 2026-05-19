@@ -1,0 +1,13 @@
+﻿@page "/grand"
+<h3>Grand</h3>
+<CascadingValue Value="80">
+    @* <CascadingValue Value="@("Hello from Grand Component")"> *@
+    @* Take Variable as a parameneter between "" double quotes *@
+    <CascadingValue Value="Message"> 
+<Parent></Parent>
+</CascadingValue>
+</CascadingValue>
+
+@code {
+    public string Message { get; set; } = "Kareem Abdul Jabbar";
+}

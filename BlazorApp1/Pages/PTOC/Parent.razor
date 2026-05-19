@@ -1,0 +1,17 @@
+﻿@page "/p1"
+
+<h3>Parent</h3>
+
+@* 3shan Yshofha variable lazem 27ot @LocalMsg *@
+<Child Message="@LocalMsg" xyz="10"></Child>
+
+
+
+<input type="text" @bind="LocalMsg" placeholder="Enter a message for the child component" />
+
+@code {
+
+
+    public string LocalMsg { get; set; }
+
+}

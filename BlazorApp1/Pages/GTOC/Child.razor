@@ -1,0 +1,18 @@
+﻿<div class="alert alert-info border-1 " style="border:10px solid red">
+    <h4 class="alert-heading">Child Component</h4>
+    <p>This is the child component. It can be used to demonstrate how to use the Parent component.</p>
+    <h3>Age from Grand Component: @Age</h3>
+    <h3>Message from Grand Compnent: @Message</h3>
+</div>
+
+@code {
+
+
+    //Get the value from the Grand component through cascading parameters ()
+    // This property will receive the value from the Grand component through cascading parameters
+    [CascadingParameter]
+    public int Age { get; set; }
+    [CascadingParameter]
+        public string Message { get; set; }
+
+}
